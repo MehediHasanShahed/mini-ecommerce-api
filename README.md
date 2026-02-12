@@ -45,7 +45,7 @@ JWT_EXPIRES_IN=7d
 PORT=3000
 ```
 
-## �️ Database Schema (ER Diagram)
+## Database Schema (ER Diagram)
 
 ```mermaid
 erDiagram
