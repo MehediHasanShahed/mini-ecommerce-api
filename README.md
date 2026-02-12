@@ -45,7 +45,75 @@ JWT_EXPIRES_IN=7d
 PORT=3000
 ```
 
-## 🔗 API Endpoints
+## �️ Database Schema (ER Diagram)
+
+```mermaid
+erDiagram
+    USER ||--o{ ORDER : places
+    USER ||--o| CART : has
+    CART ||--|{ CART_ITEM : contains
+    CART_ITEM }o--|| PRODUCT : references
+    ORDER ||--|{ ORDER_ITEM : contains
+    ORDER_ITEM }o--|| PRODUCT : references
+
+    USER {
+        ObjectId _id
+        string name
+        string email
+        string password
+        enum role "admin | user"
+        int cancelledOrders
+    }
+    PRODUCT {
+        ObjectId _id
+        string name
+        string description
+        number price
+        int stock
+        string category
+    }
+    CART {
+        ObjectId _id
+        ObjectId user
+    }
+    CART_ITEM {
+        ObjectId product
+        int quantity
+    }
+    ORDER {
+        ObjectId _id
+        ObjectId user
+        number totalAmount
+        enum status "Pending | Shipped | Delivered | Cancelled"
+        enum paymentStatus "Unpaid | Paid | Refunded"
+        Date createdAt
+    }
+    ORDER_ITEM {
+        ObjectId product
+        string name
+        number price
+        int quantity
+    }
+```
+
+## 🏗️ Key Architectural Decisions
+
+1.  **Layered Architecture**: Code is organized into `controllers` (logic), `models` (data), and `routes` (endpoints) for maintainability.
+2.  **Transactional Integrity**: Order placement uses **MongoDB Transactions** (via Mongoose Sessions) to ensure that stock deduction, order creation, and cart clearing happen atomically. If any step fails, the entire operation rolls back.
+3.  **Authentication & Authorization**:
+    - **JWT** is used for stateless authentication.
+    - **Middleware** (`protect`, `authorize`) handles role-based access control (RBAC), securing admin-only routes.
+4.  **Backend Validation**: All critical logic (e.g., calculating order totals, checking stock availability) is performed on the server to prevent client-side manipulation.
+5.  **Fraud Prevention**: Users are flagged and prevented from ordering if they cancel more than 5 orders.
+
+## 📝 Assumptions Made
+
+1.  **Currency**: All prices are in a single currency (e.g., USD). No currency conversion is implemented.
+2.  **Stock Reservation**: Stock is deducted immediately upon order placement, not when added to cart. Items in the cart are not reserved.
+3.  **Payment**: The payment endpoint is a simulation. It marks the order as 'Paid' without integrating a real payment gateway (Stripe/PayPal).
+4.  **Environment**: The application assumes a MongoDB Atlas (Replica Set) environment, which is required for transactions. Standalone MongoDB instances do not support transactions.
+
+## �🔗 API Endpoints
 
 ### 🔐 Authentication
 
@@ -89,27 +157,3 @@ PORT=3000
 | Method | Endpoint                     | Description      | Auth     |
 | ------ | ---------------------------- | ---------------- | -------- |
 | POST   | `/api/payments/:orderId/pay` | Simulate payment | Customer |
-
-## 🧪 cURL Examples
-
-### Register
-
-```bash
-curl -X POST http://localhost:3000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"name":"John","email":"john@example.com","password":"password123"}'
-```
-
-### Login
-
-```bash
-curl -X POST http://localhost:3000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"john@example.com","password":"password123"}'
-```
-
-### Get Products
-
-```bash
-curl http://localhost:3000/api/products
-```
