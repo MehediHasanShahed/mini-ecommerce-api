@@ -125,3 +125,9 @@ Desktop.ini
 .vscode
 *.swp
 *.swo
+
+# Build output
+dist/
+
+# Vercel
+.vercel

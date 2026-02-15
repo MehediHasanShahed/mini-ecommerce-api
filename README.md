@@ -2,6 +2,12 @@
 
 A RESTful backend API for a mini e-commerce platform built with **Express.js**, **MongoDB** (Mongoose), and **JWT** authentication.
 
+## 🌐 Live API
+
+> **Base URL:** `https://mini-ecommerce-api-<your-vercel-username>.vercel.app`
+>
+> Hit `GET /` to see all available endpoints. Use **Postman** or any REST client to test.
+
 ## 🚀 Tech Stack
 
 | Layer              | Technology                   |
@@ -157,3 +163,23 @@ erDiagram
 | Method | Endpoint                     | Description      | Auth     |
 | ------ | ---------------------------- | ---------------- | -------- |
 | POST   | `/api/payments/:orderId/pay` | Simulate payment | Customer |
+
+## 🚀 Deployment (Vercel)
+
+### Steps
+
+1. **Install Vercel CLI** (optional): `npm i -g vercel`
+2. **Push to GitHub** and import the repo on [vercel.com](https://vercel.com)
+3. **Set Environment Variables** in Vercel Dashboard → Settings → Environment Variables:
+
+   | Variable         | Value                                |
+   | ---------------- | ------------------------------------ |
+   | `MONGODB_URI`    | Your MongoDB Atlas connection string |
+   | `JWT_SECRET`     | Your JWT signing secret              |
+   | `JWT_EXPIRES_IN` | Token expiry duration (e.g. `7d`)    |
+
+4. **Deploy** — Vercel auto-deploys on every push to `main`
+
+### Architecture
+
+The API runs as a **single Vercel Serverless Function** (`api/index.js`) that wraps the entire Express application. All requests are routed to this function via `vercel.json`.

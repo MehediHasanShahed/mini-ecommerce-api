@@ -21,6 +21,44 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
+// Health check / API info
+app.get('/', (req, res) => {
+    res.json({
+        message: '🛒 Mini E-Commerce API is running!',
+        version: '1.0.0',
+        endpoints: {
+            auth: {
+                register: 'POST /api/auth/register',
+                login: 'POST /api/auth/login',
+            },
+            products: {
+                list: 'GET /api/products',
+                detail: 'GET /api/products/:id',
+                create: 'POST /api/products (Admin)',
+                update: 'PATCH /api/products/:id (Admin)',
+                delete: 'DELETE /api/products/:id (Admin)',
+            },
+            cart: {
+                get: 'GET /api/cart',
+                add: 'POST /api/cart',
+                update: 'PUT /api/cart/:productId',
+                remove: 'DELETE /api/cart/:productId',
+            },
+            orders: {
+                place: 'POST /api/orders',
+                list: 'GET /api/orders',
+                detail: 'GET /api/orders/:id',
+                cancel: 'PATCH /api/orders/:id/cancel',
+                allOrders: 'GET /api/orders/all (Admin)',
+                updateStatus: 'PATCH /api/orders/:id/status (Admin)',
+            },
+            payments: {
+                pay: 'POST /api/payments/:orderId/pay',
+            },
+        },
+    });
+});
+
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
