@@ -4,7 +4,7 @@ A RESTful backend API for a mini e-commerce platform built with **Express.js**, 
 
 ## 🌐 Live API
 
-> **Base URL:** `https://mini-ecommerce-api-<your-vercel-username>.vercel.app`
+> **Base URL:** `https://mini-ecommerce-api-pink.vercel.app/`
 >
 > Hit `GET /` to see all available endpoints. Use **Postman** or any REST client to test.
 
